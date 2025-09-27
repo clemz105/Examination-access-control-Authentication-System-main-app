@@ -1,0 +1,577 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Examination Access Control And Auth System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        #camera {
+            width: 100%;
+            max-width: 320px;
+            border: 2px solid white;
+            margin: 10px 0;
+            display: block;
+        }
+        .btn-custom {
+            background: #ff416c;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            color: white;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            background: #ff4b2b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mb-4">Register</h1>
+        <form id="registerForm" method="POST">
+            <div class="mb-3">
+                <input type="text" class="form-control" name="name" placeholder="Name" required>
+            </div>
+            <div class="mb-3">
+                <input type="email" class="form-control" name="email" placeholder="Email" required>
+            </div>
+            <div class="mb-3">
+                <input type="password" class="form-control" name="password" placeholder="Password" required>
+            </div>
+            <div class="mb-3">
+                <select class="form-select" name="course" required>
+                    {% for course in courses %}
+                    <option value="{{ course }}">{{ course }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <video id="camera" autoplay playsinline></video>
+                <canvas id="canvas" style="display:none;"></canvas>
+            </div>
+            <button type="button" class="btn btn-custom" onclick="captureImage()">Capture Photo</button>
+            <input type="hidden" id="photo" name="photo">
+            <button type="submit" class="btn btn-custom mt-3" id="submitButton" disabled>Register</button>
+        </form>
+        <a href="/" class="btn btn-link text-white mt-3">Back to Home</a>
+    </div>
+
+    <script>
+        const video = document.getElementById('camera');
+        const canvas = document.getElementById('canvas');
+        const photoInput = document.getElementById('photo');
+        const submitButton = document.getElementById('submitButton');
+
+        // Access the webcam
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } })
+            .then(stream => {
+                video.srcObject = stream;
+                video.play(); // Ensure the video starts playing
+            })
+            .catch(err => {
+                alert("Unable to access the camera: " + err.message);
+            });
+
+        function captureImage() {
+            // Ensure the video is ready
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                // Convert the canvas image to a base64 string
+                const imageData = canvas.toDataURL('image/jpeg');
+                photoInput.value = imageData;
+
+                // Enable the register button
+                submitButton.disabled = false;
+                alert("Photo captured! Click 'Register' to proceed.");
+            } else {
+                alert("Camera is not ready. Please try again.");
+            }
+        }
+    </script>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ExamSecure Face Recognition System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/register.css">
+    <style>
+        :root {
+    --primary-color: #4facfe;
+    --secondary-color: #00f2fe;
+    --dark-color: #343a40;
+    --light-color: #f8f9fa;
+}
+
+body {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.registration-container {
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.registration-header {
+    color: white;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.registration-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.registration-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+}
+
+.form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+}
+
+.face-capture-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.camera-guide {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.guide-content {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.guide-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.guide-text {
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.guide-instructions {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.guide-instructions li {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.guide-instructions i {
+    color: var(--primary-color);
+}
+
+.camera-feed {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#camera {
+    width: 100%;
+    display: block;
+    background: #000;
+}
+
+.capture-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.face-outline {
+    width: 70%;
+    height: 70%;
+    border: 3px dashed rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+}
+
+.capture-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.preview-container {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.preview-title {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.photo-preview {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    margin: 0 auto;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.preview-message {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-top: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .registration-header h1 {
+        font-size: 2rem;
+    }
+    
+    .logo-icon {
+        font-size: 2rem;
+    }
+    
+    .registration-card {
+        padding: 1.5rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="registration-container">
+        <!-- Header Section -->
+        <header class="registration-header text-center mb-4">
+            <div class="logo-container mb-3">
+                <i class="fas fa-fingerprint logo-icon"></i>
+                <h1>ExamSecure</h1>
+            </div>
+            <h2 class="mb-3">Create Your Account</h2>
+            <p class="text-muted">Register with facial recognition for secure exam access</p>
+        </header>
+
+        <!-- Registration Form -->
+        <div class="registration-card">
+            <form id="registerForm" method="POST" class="needs-validation" novalidate>
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-user me-2"></i>Personal Information</h3>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="firstName" name="firstName" required>
+                            <div class="invalid-feedback">Please enter your first name.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" name="lastName" required>
+                            <div class="invalid-feedback">Please enter your last name.</div>
+                        </div>
+                        <div class="col-12">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                            <div class="invalid-feedback">Please enter a password.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                            <div class="invalid-feedback">Passwords must match.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-graduation-cap me-2"></i>Academic Information</h3>
+                    <div class="mb-3">
+                        <label for="studentId" class="form-label">Student ID</label>
+                        <input type="text" class="form-control" id="studentId" name="studentId" required>
+                        <div class="invalid-feedback">Please enter your student ID.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="course" class="form-label">Course</label>
+                        <select class="form-select" id="course" name="course" required>
+                            <option value="" selected disabled>Select your course</option>
+                            {% for course in courses %}
+                            <option value="{{ course }}">{{ course }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="invalid-feedback">Please select your course.</div>
+                    </div>
+                </div>
+
+                <!-- Face Recognition Section -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-camera me-2"></i>Face Verification</h3>
+                    <div class="face-capture-container">
+                        <div class="camera-guide">
+                            <div class="guide-content">
+                                <i class="fas fa-user-circle guide-icon"></i>
+                                <p class="guide-text">Position your face in the frame</p>
+                                <ul class="guide-instructions">
+                                    <li><i class="fas fa-check-circle"></i> Ensure good lighting</li>
+                                    <li><i class="fas fa-check-circle"></i> Remove glasses if possible</li>
+                                    <li><i class="fas fa-check-circle"></i> Face the camera directly</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="camera-feed">
+                            <video id="camera" autoplay playsinline></video>
+                            <canvas id="canvas" style="display:none;"></canvas>
+                            <div id="captureOverlay" class="capture-overlay">
+                                <div class="face-outline"></div>
+                            </div>
+                        </div>
+                        <div class="capture-controls">
+                            <button type="button" id="captureBtn" class="btn btn-primary">
+                                <i class="fas fa-camera me-2"></i>Capture Photo
+                            </button>
+                            <button type="button" id="retakeBtn" class="btn btn-outline-secondary" style="display:none;">
+                                <i class="fas fa-redo me-2"></i>Retake
+                            </button>
+                        </div>
+                        <div id="previewContainer" class="preview-container" style="display:none;">
+                            <p class="preview-title">Your Photo</p>
+                            <div id="photoPreview" class="photo-preview"></div>
+                            <p class="preview-message">This photo will be used for identity verification during exams</p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="photoData" name="photoData">
+                </div>
+
+                <!-- Terms and Submit -->
+                <div class="form-section">
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                        <label class="form-check-label" for="termsCheck">
+                            I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a> and 
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a>
+                        </label>
+                        <div class="invalid-feedback">You must agree before submitting.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-3" id="registerBtn" disabled>
+                        <i class="fas fa-user-plus me-2"></i>Complete Registration
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="text-center mt-4">
+            <p>Already have an account? <a href="/login" class="text-primary">Login here</a></p>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Terms of Service</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Terms content would go here -->
+                    <p>This system collects facial recognition data for the sole purpose of verifying your identity during examinations...</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div class="modal fade" id="privacyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">   
+                    <h5 class="modal-title">Privacy Policy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Privacy content would go here -->
+                    <p>Your facial data will be stored securely and used only for examination authentication purposes...</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    // DOM Elements
+    const video = document.getElementById('camera');
+    const canvas = document.getElementById('canvas');
+    const photoData = document.getElementById('photoData');
+    const captureBtn = document.getElementById('captureBtn');
+    const retakeBtn = document.getElementById('retakeBtn');
+    const previewContainer = document.getElementById('previewContainer');
+    const photoPreview = document.getElementById('photoPreview');
+    const registerBtn = document.getElementById('registerBtn');
+    const registerForm = document.getElementById('registerForm');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+
+    // Form validation
+    registerForm.addEventListener('submit', function(event) {
+        if (!registerForm.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        registerForm.classList.add('was-validated');
+    });
+
+    // Password confirmation validation
+    confirmPasswordInput.addEventListener('input', function() {
+        if (confirmPasswordInput.value !== passwordInput.value) {
+            confirmPasswordInput.setCustomValidity("Passwords must match");
+        } else {
+            confirmPasswordInput.setCustomValidity("");
+        }
+    });
+
+    // Camera access
+    navigator.mediaDevices.getUserMedia({ 
+        video: { 
+            facingMode: 'user',
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+        },
+        audio: false 
+    })
+    .then(stream => {
+        video.srcObject = stream;
+    })
+    .catch(err => {
+        console.error("Camera access error:", err);
+        alert("Unable to access the camera. Please ensure you've granted camera permissions.");
+    });
+
+    // Capture photo
+    captureBtn.addEventListener('click', function() {
+        // Set canvas dimensions to match video
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        
+        // Draw video frame to canvas
+        const context = canvas.getContext('2d');
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        // Convert to data URL
+        const imageData = canvas.toDataURL('image/jpeg', 0.8);
+        photoData.value = imageData;
+        
+        // Show preview
+        photoPreview.style.backgroundImage = `url(${imageData})`;
+        previewContainer.style.display = 'block';
+        captureBtn.style.display = 'none';
+        retakeBtn.style.display = 'inline-block';
+        
+        // Enable register button
+        registerBtn.disabled = false;
+    });
+
+    // Retake photo
+    retakeBtn.addEventListener('click', function() {
+        previewContainer.style.display = 'none';
+        captureBtn.style.display = 'inline-block';
+        retakeBtn.style.display = 'none';
+        photoData.value = '';
+        registerBtn.disabled = true;
+    });
+
+    // Clean up camera stream when leaving page
+    window.addEventListener('beforeunload', function() {
+        if (video.srcObject) {
+            video.srcObject.getTracks().forEach(track => track.stop());
+        }
+    });
+});
+</script>
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

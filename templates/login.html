@@ -1,0 +1,517 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Examination Access Control And Auth System </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body {
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        #camera {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .btn-custom {
+            background-color: #ff5e62;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            background-color: #ff9966;
+        }
+        .flash-message {
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container animate__animated animate__fadeIn">
+        <!-- Flash Messages -->
+        <!-- {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }} p-2 mb-2 text-center">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h2 class="text-center mb-3">Login</h2>
+        <form id="loginForm" method="POST">
+            <div class="mb-3">
+                <label>Email:</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Password:</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <video id="camera" autoplay></video>
+                <canvas id="canvas" style="display:none;"></canvas>
+            </div>
+            <button type="button" class="btn btn-custom w-100" onclick="captureImage()">Capture Photo</button>
+            <input type="hidden" id="photo" name="photo">
+            <button type="submit" id="submitButton" class="btn btn-success w-100 mt-2" disabled>Login</button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="/" class="text-dark">Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('camera');
+        const canvas = document.getElementById('canvas');
+        const photoInput = document.getElementById('photo');
+        const submitButton = document.getElementById('submitButton');
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => { video.srcObject = stream; })
+            .catch(err => { alert("Unable to access the camera: " + err.message); });
+
+        function captureImage() {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            const imageData = canvas.toDataURL('image/jpeg');
+            photoInput.value = imageData;
+            submitButton.disabled = false;
+            alert("Photo captured! Click 'Login' to proceed.");
+        }
+    </script>
+</body>
+</html>  -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login - ExamSecure Face Recognition System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<style>
+    :root {
+    --primary-color: #ff5e62;
+    --secondary-color: #ff9966;
+    --dark-color: #343a40;
+    --light-color: #f8f9fa;
+}
+
+body {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+.login-container {
+    max-width: 500px;
+    width: 100%;
+}
+
+.login-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+}
+
+.login-header {
+    color: var(--dark-color);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.login-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.form-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+}
+
+.face-capture-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.camera-guide {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.guide-content {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.guide-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.guide-text {
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.guide-instructions {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.guide-instructions li {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.guide-instructions i {
+    color: var(--primary-color);
+}
+
+.camera-feed {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#camera {
+    width: 100%;
+    display: block;
+    background: #000;
+}
+
+.capture-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.face-outline {
+    width: 70%;
+    height: 70%;
+    border: 3px dashed rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+}
+
+.capture-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.preview-container {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.preview-title {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.photo-preview {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    margin: 0 auto;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.toggle-password {
+    cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .login-header h1 {
+        font-size: 2rem;
+    }
+    
+    .logo-icon {
+        font-size: 2rem;
+    }
+    
+    .login-card {
+        padding: 1.5rem;
+    }
+}
+</style>
+<body>
+    <div class="login-container">
+        <div class="login-card animate__animated animate__fadeIn">
+            <!-- Header Section -->
+            <div class="login-header text-center mb-4">
+                <div class="logo-container mb-3">
+                    <i class="fas fa-fingerprint logo-icon"></i>
+                    <h1>ExamSecure</h1>
+                </div>
+                <h2 class="mb-2">Secure Login</h2>
+                <p class="text-muted">Authenticate with your credentials and face</p>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Login Form -->
+            <form id="loginForm" method="POST" class="needs-validation" novalidate>
+                <!-- Credentials Section -->
+                <div class="form-section mb-4">
+                    <h3 class="section-title"><i class="fas fa-key me-2"></i>Your Credentials</h3>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" required>
+                            <button class="btn btn-outline-secondary toggle-password" type="button">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback">Please enter your password.</div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <a href="/forgot-password" class="text-primary">Forgot password?</a>
+                    </div>
+                </div>
+
+                <!-- Face Recognition Section -->
+                <div class="form-section mb-4">
+                    <h3 class="section-title"><i class="fas fa-camera me-2"></i>Face Verification</h3>
+                    <div class="face-capture-container">
+                        <div class="camera-guide">
+                            <div class="guide-content">
+                                <i class="fas fa-user-circle guide-icon"></i>
+                                <p class="guide-text">Position your face in the frame</p>
+                                <ul class="guide-instructions">
+                                    <li><i class="fas fa-check-circle"></i> Ensure good lighting</li>
+                                    <li><i class="fas fa-check-circle"></i> Remove glasses if possible</li>
+                                    <li><i class="fas fa-check-circle"></i> Face the camera directly</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="camera-feed">
+                            <video id="camera" autoplay playsinline></video>
+                            <canvas id="canvas" style="display:none;"></canvas>
+                            <div id="captureOverlay" class="capture-overlay">
+                                <div class="face-outline"></div>
+                            </div>
+                        </div>
+                        <div class="capture-controls">
+                            <button type="button" id="captureBtn" class="btn btn-primary">
+                                <i class="fas fa-camera me-2"></i>Capture Photo
+                            </button>
+                            <button type="button" id="retakeBtn" class="btn btn-outline-secondary" style="display:none;">
+                                <i class="fas fa-redo me-2"></i>Retake
+                            </button>
+                        </div>
+                        <div id="previewContainer" class="preview-container" style="display:none;">
+                            <p class="preview-title">Verification Photo</p>
+                            <div id="photoPreview" class="photo-preview"></div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="photoData" name="photoData">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary w-100 py-3" id="loginBtn" disabled>
+                    <i class="fas fa-sign-in-alt me-2"></i>Login with Face Recognition
+                </button>
+            </form>
+
+            <!-- Footer Links -->
+            <div class="login-footer text-center mt-4">
+                <p class="mb-2">Don't have an account? <a href="/register" class="text-primary">Register here</a></p>
+                <p><a href="/" class="text-muted"><i class="fas fa-arrow-left me-1"></i>Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+     <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    // DOM Elements
+    const video = document.getElementById('camera');
+    const canvas = document.getElementById('canvas');
+    const photoData = document.getElementById('photoData');
+    const captureBtn = document.getElementById('captureBtn');
+    const retakeBtn = document.getElementById('retakeBtn');
+    const previewContainer = document.getElementById('previewContainer');
+    const photoPreview = document.getElementById('photoPreview');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginForm = document.getElementById('loginForm');
+    const togglePassword = document.querySelector('.toggle-password');
+    const passwordInput = document.getElementById('password');
+
+    // Form validation
+    loginForm.addEventListener('submit', function(event) {
+        if (!loginForm.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        loginForm.classList.add('was-validated');
+    });
+
+    // Toggle password visibility
+    togglePassword.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        this.querySelector('i').classList.toggle('fa-eye-slash');
+    });
+
+    // Camera access
+    navigator.mediaDevices.getUserMedia({ 
+        video: { 
+            facingMode: 'user',
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+        },
+        audio: false 
+    })
+    .then(stream => {
+        video.srcObject = stream;
+    })
+    .catch(err => {
+        console.error("Camera access error:", err);
+        alert("Unable to access the camera. Please ensure you've granted camera permissions.");
+    });
+
+    // Capture photo
+    captureBtn.addEventListener('click', function() {
+        // Set canvas dimensions to match video
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        
+        // Draw video frame to canvas
+        const context = canvas.getContext('2d');
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        // Convert to data URL
+        const imageData = canvas.toDataURL('image/jpeg', 0.8);
+        photoData.value = imageData;
+        
+        // Show preview
+        photoPreview.style.backgroundImage = `url(${imageData})`;
+        previewContainer.style.display = 'block';
+        captureBtn.style.display = 'none';
+        retakeBtn.style.display = 'inline-block';
+        
+        // Enable login button
+        loginBtn.disabled = false;
+    });
+
+    // Retake photo
+    retakeBtn.addEventListener('click', function() {
+        previewContainer.style.display = 'none';
+        captureBtn.style.display = 'inline-block';
+        retakeBtn.style.display = 'none';
+        photoData.value = '';
+        loginBtn.disabled = true;
+    });
+
+    // Clean up camera stream when leaving page
+    window.addEventListener('beforeunload', function() {
+        if (video.srcObject) {
+            video.srcObject.getTracks().forEach(track => track.stop());
+        }
+    });
+});
+     </script>
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

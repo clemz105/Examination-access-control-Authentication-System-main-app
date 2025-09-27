@@ -1,0 +1,6 @@
+flask
+flask_wtf
+wtforms
+face_recognition
+opencv-python
+pillow 

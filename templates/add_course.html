@@ -1,0 +1,285 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Course - Examination Access Control And Auth System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        .btn-custom {
+            background-color: #36d1dc;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            background-color: #2ca6b7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mb-4">Add Course</h1>
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Course Name:</label>
+                <input type="text" name="course_name" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-custom">Add Course</button>
+        </form>
+        <a href="/admin" class="btn btn-link mt-3">Back to Admin Dashboard</a>
+    </div>
+</body>
+</html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Course - ExamSecure Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<style>
+    /* Add Course Page Specific Styles */
+.section-title {
+    color: #36d1dc;
+    font-size: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 1.5rem;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+    font-weight: 600;
+}
+
+.form-control, .form-select {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #36d1dc;
+    box-shadow: 0 0 0 0.25rem rgba(54, 209, 220, 0.25);
+}
+
+.btn-primary {
+    background-color: #36d1dc;
+    border-color: #36d1dc;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: #2ca6b7;
+    border-color: #2ca6b7;
+}
+
+.btn-outline-secondary {
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+}
+
+.invalid-feedback {
+    font-size: 0.875rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.1rem;
+    }
+}
+</style>
+<body>
+    <!-- Admin Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/admin">
+                <i class="fas fa-shield-alt me-2"></i>ExamSecure Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin"><i class="fas fa-tachometer-alt me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/add_exam"><i class="fas fa-calendar-plus me-1"></i> Add Exam</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/admin/add_course"><i class="fas fa-book me-1"></i> Add Course</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="mb-0"><i class="fas fa-book me-2"></i>Add New Course</h2>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" class="needs-validation" novalidate>
+                            <!-- Course Information -->
+                            <div class="mb-4">
+                                <h4 class="section-title mb-3"><i class="fas fa-info-circle me-2"></i>Course Details</h4>
+                                <div class="mb-3">
+                                    <label for="course_code" class="form-label">Course Code</label>
+                                    <input type="text" name="course_code" id="course_code" class="form-control" 
+                                           placeholder="e.g., CS101, MATH202" pattern="[A-Za-z]{2,4}\d{3}" required>
+                                    <div class="invalid-feedback">
+                                        Please enter a valid course code (e.g., CS101, MATH202)
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="course_name" class="form-label">Course Name</label>
+                                    <input type="text" name="course_name" id="course_name" class="form-control" 
+                                           placeholder="e.g., Introduction to Computer Science" required>
+                                    <div class="invalid-feedback">Please provide a course name.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="department" class="form-label">Department</label>
+                                    <select name="department" id="department" class="form-select" required>
+                                        <option value="" selected disabled>-- Select department --</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Engineering">Engineering</option>
+                                        <option value="Business">Business</option>
+                                        <option value="Arts">Arts</option>
+                                        <option value="Science">Science</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a department.</div>
+                                </div>
+                            </div>
+
+                            <!-- Course Specifications -->
+                            <div class="mb-4">
+                                <h4 class="section-title mb-3"><i class="fas fa-cogs me-2"></i>Course Specifications</h4>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="credit_hours" class="form-label">Credit Hours</label>
+                                        <input type="number" name="credit_hours" id="credit_hours" class="form-control" 
+                                               min="1" max="6" value="3" required>
+                                        <div class="invalid-feedback">Credit hours must be 1-6.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="semester" class="form-label">Semester Offered</label>
+                                        <select name="semester" id="semester" class="form-select" required>
+                                            <option value="Fall">Fall</option>
+                                            <option value="Spring">Spring</option>
+                                            <option value="Summer">Summer</option>
+                                            <option value="Winter">Winter</option>
+                                            <option value="All">All Semesters</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="prerequisites" class="form-label">Prerequisites (if any)</label>
+                                        <input type="text" name="prerequisites" id="prerequisites" class="form-control" 
+                                               placeholder="e.g., CS100, MATH101">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Course Description -->
+                            <div class="mb-4">
+                                <h4 class="section-title mb-3"><i class="fas fa-align-left me-2"></i>Course Description</h4>
+                                <div class="mb-3">
+                                    <label for="description" class="form-label">Description</label>
+                                    <textarea name="description" id="description" class="form-control" rows="3" 
+                                              placeholder="Brief description of the course content"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Form Actions -->
+                            <div class="d-flex justify-content-between">
+                                <a href="/admin" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Save Course
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        // Form validation
+        (function () {
+            'use strict'
+            
+            // Fetch all the forms we want to apply custom Bootstrap validation styles to
+            var forms = document.querySelectorAll('.needs-validation')
+            
+            // Loop over them and prevent submission
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+        
+        // Auto-format course code to uppercase
+        document.getElementById('course_code').addEventListener('input', function() {
+            this.value = this.value.toUpperCase();
+        });
+    </script>
+</body>
+</html>
